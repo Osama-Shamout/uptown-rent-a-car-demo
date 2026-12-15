@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Uptown Rent a Car | Luxury car rental in Dubai</title>
+<meta name="description" content="Rolls-Royce, Lamborghini, Ferrari and Maybach delivered to your door in Dubai. Earn Emirates Skywards Miles on every rental. Book on WhatsApp in two minutes." />
+<meta name="robots" content="noindex" />
+<meta property="og:title" content="Uptown Rent a Car | Dubai, driven properly" />
+<meta property="og:description" content="Luxury car rental in Dubai, delivered to your door. Demo website by T Tecks." />
+<meta property="og:image" content="assets/hero.jpg" />
+<link rel="icon" href="assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --asphalt:#0f1215;
+    --panel:#181c21;
+    --line:rgba(237,230,218,.12);
+    --sand:#ede6da;
+    --muted:#9a9a96;
+    --flag:#f39200;
+    --flag-deep:#c96f00;
+    --dusk:#2b2f4a;
+    --r-sm:10px; --r-md:16px; --r-lg:26px;
+    --ease:cubic-bezier(.2,0,0,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--asphalt);color:var(--sand);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--flag);outline-offset:3px;border-radius:6px}
+  .wide{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.01em;line-height:.95;text-wrap:balance}
+  .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* demo ribbon */
+  .demo{background:var(--flag);color:#16110a;font-size:13px;font-weight:600;text-align:center;padding:8px 16px;position:relative;z-index:60}
+  .demo a{text-decoration:underline;text-underline-offset:3px}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:50;transition:background-color .3s var(--ease),backdrop-filter .3s var(--ease)}
+  .nav.solid{background:rgba(15,18,21,.82);backdrop-filter:blur(14px)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .nav img{height:50px;width:auto}
+  .nav ul{display:flex;gap:34px;list-style:none;font-weight:600;font-size:14px}
+  .nav ul a{opacity:.78;transition:opacity .2s}
+  .nav ul a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s var(--ease),background-color .2s,color .2s}
+  .btn:active{transform:scale(.96)}
+  .btn-flag{background:var(--flag);color:#16110a}
+  .btn-flag:hover{background:#ffa31f}
+  .btn-ghost{box-shadow:inset 0 0 0 1px rgba(237,230,218,.35)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--sand)}
+  .btn svg{width:18px;height:18px}
+
+  /* hero */
+  .hero{position:relative;min-height:calc(100svh - 76px - 35px);display:flex;align-items:flex-end;margin-top:-76px;padding-top:76px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform-origin:50% 70%}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:
+     linear-gradient(180deg,rgba(15,18,21,.55) 0%,rgba(15,18,21,0) 28%,rgba(15,18,21,0) 45%,rgba(15,18,21,.92) 88%,var(--asphalt) 100%),
+     linear-gradient(90deg,rgba(15,18,21,.65),rgba(15,18,21,0) 60%)}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:42px}
+  .hero h1{font-size:clamp(48px,8.4vw,128px);max-width:11ch}
+  .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+  .hero h1 .ln span{display:inline-block}
+  .hero h1 em{font-style:normal;color:var(--flag)}
+  .hero p.lede{max-width:46ch;font-size:clamp(16px,1.5vw,19px);color:#d9d2c6;margin:22px 0 30px}
+
+  .finder{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:0;background:rgba(24,28,33,.86);backdrop-filter:blur(16px);border-radius:var(--r-lg);padding:8px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.7);max-width:880px}
+  .finder label{display:flex;flex-direction:column;gap:2px;padding:10px 18px;border-right:1px solid var(--line);min-width:0}
+  .finder label:nth-child(3){border-right:0}
+  .finder span{font-size:12px;color:var(--muted);font-weight:600}
+  .finder input,.finder select{background:none;border:0;color:var(--sand);font:600 15px Manrope,sans-serif;outline:none;width:100%;color-scheme:dark}
+  .finder select option{background:var(--panel)}
+  .finder .btn{height:auto;border-radius:18px;padding:0 26px}
+
+  .proof{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:34px}
+  .proof div{display:flex;flex-direction:column}
+  .proof b{font-family:Archivo;font-stretch:125%;font-weight:700;font-size:26px;line-height:1.1}
+  .proof small{color:var(--muted);font-size:13px}
+
+  /* showroom */
+  .showroom{position:relative;padding:120px 0 40px}
+  .eyebrowless{color:var(--muted);max-width:52ch}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(36px,5.2vw,76px);max-width:14ch}
+  .stage{position:relative;height:min(760px,calc(100svh - 120px));border-radius:var(--r-lg);overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#262b33 0%,var(--panel) 45%,var(--asphalt) 100%);box-shadow:0 0 0 1px var(--line)}
+  .slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding:56px 64px;visibility:hidden}
+  .slide.on{visibility:visible}
+  .slide .meta{position:relative;z-index:2}
+  .slide .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--flag);margin-bottom:16px}
+  .slide h3{font-size:clamp(34px,4.6vw,70px);margin-bottom:22px}
+  .slide h3 small{display:block;font-size:.42em;font-stretch:100%;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:8px}
+  .specs{display:flex;gap:30px;margin:0 0 30px}
+  .specs div{display:flex;flex-direction:column}
+  .specs b{font-family:Archivo;font-stretch:110%;font-size:28px;font-weight:700}
+  .specs small{color:var(--muted);font-size:12px}
+  .price{display:flex;align-items:baseline;gap:8px;margin-bottom:26px}
+  .price b{font-family:Archivo;font-stretch:115%;font-size:34px;font-weight:800}
+  .price span{color:var(--muted);font-size:14px}
+  .slide figure{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+  .slide figure img{width:100%;max-width:560px;aspect-ratio:1;object-fit:cover;border-radius:22px;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;box-shadow:0 60px 90px -40px rgba(0,0,0,.85)}
+  .slide .bignum{position:absolute;right:40px;bottom:-30px;font-family:Archivo;font-stretch:125%;font-weight:900;font-size:clamp(120px,17vw,260px);color:rgba(237,230,218,.04);line-height:1;pointer-events:none}
+  .dots{position:absolute;left:64px;bottom:34px;display:flex;gap:10px;z-index:3}
+  .dots i{width:28px;height:3px;border-radius:3px;background:rgba(237,230,218,.2);overflow:hidden;position:relative}
+  .dots i::after{content:"";position:absolute;inset:0;background:var(--flag);transform:scaleX(var(--p,0));transform-origin:left}
+  .sweep{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(100deg,transparent 44%,rgba(255,244,228,.10) 49.5%,rgba(255,244,228,.16) 50%,rgba(255,244,228,.10) 50.5%,transparent 56%);transform:translateX(-120%);mix-blend-mode:screen}
+
+  /* fleet */
+  .fleet{padding:110px 0 60px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{height:40px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s,color .2s,box-shadow .2s}
+  .chip:hover{box-shadow:inset 0 0 0 1px rgba(237,230,218,.4)}
+  .chip[aria-pressed="true"]{background:var(--sand);color:var(--asphalt);box-shadow:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+  .card{background:var(--panel);border-radius:var(--r-lg);padding:10px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(243,146,0,.45),0 24px 50px -28px rgba(0,0,0,.8)}
+  .card .ph{border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/3.3;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .card:hover .ph img{transform:scale(1.05)}
+  .card .bd{padding:16px 10px 8px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card .cat{font-size:12px;color:var(--flag);font-weight:700}
+  .card h4{font-family:Archivo;font-stretch:112%;font-weight:700;font-size:19px;line-height:1.2}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+  .card .row .p{font-size:14px;color:var(--muted)}
+  .card .row .p b{font-family:Archivo;font-stretch:110%;color:var(--sand);font-size:18px}
+  .card .go{height:40px;padding:0 16px;border-radius:999px;background:rgba(243,146,0,.14);color:var(--flag);font-weight:700;font-size:14px;transition:background-color .2s,color .2s}
+  .card .go:hover{background:var(--flag);color:#16110a}
+  .card.hide{display:none}
+
+  /* skywards */
+  .sky{position:relative;margin:80px 0;border-radius:var(--r-lg);overflow:hidden;min-height:520px;display:flex;align-items:center}
+  .sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+  .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,18,21,.95) 0%,rgba(15,18,21,.75) 42%,rgba(15,18,21,.1) 75%)}
+  .sky .in{position:relative;z-index:1;padding:64px;max-width:620px}
+  .sky h2{font-size:clamp(34px,4.4vw,62px);margin-bottom:18px}
+  .sky p{color:#d4cdc1;margin-bottom:28px;max-width:44ch}
+
+  /* steps */
+  .steps{padding:40px 0 100px}
+  .steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  .steps li{counter-increment:s;background:var(--panel);border-radius:var(--r-lg);padding:34px 30px;box-shadow:0 0 0 1px var(--line)}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--flag);color:#16110a;font:800 18px Archivo;margin-bottom:22px}
+  .steps h3{font-family:Archivo;font-stretch:112%;font-size:22px;margin-bottom:10px}
+  .steps p{color:var(--muted);font-size:15px}
+  .docs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+  .docs div{border-radius:var(--r-lg);padding:26px 30px;box-shadow:inset 0 0 0 1px var(--line)}
+  .docs h4{font-size:15px;margin-bottom:6px}
+  .docs p{color:var(--muted);font-size:15px}
+
+  /* places */
+  .places{padding:30px 0 110px}
+  .places .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .place{border-top:2px solid var(--flag);padding-top:22px}
+  .place h3{font-family:Archivo;font-stretch:118%;font-size:24px;margin-bottom:6px}
+  .place p{color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+  footer img{height:46px;width:auto}
+
+  /* booking drawer */
+  .scrim{position:fixed;inset:0;background:rgba(5,6,8,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:80}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--panel);z-index:90;transform:translateX(102%);transition:transform .45s var(--ease);display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+  body.booking .scrim{opacity:1;pointer-events:auto}
+  body.booking .drawer{transform:none}
+  .drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}
+  .drawer header h3{font-family:Archivo;font-stretch:115%;font-size:20px}
+  .x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;transition:background-color .2s}
+  .x:hover{background:rgba(237,230,218,.08)}
+  .drawer .body{padding:22px 26px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+  .pick{display:flex;gap:14px;align-items:center;background:var(--asphalt);border-radius:var(--r-md);padding:10px}
+  .pick img{width:86px;height:70px;object-fit:cover;border-radius:10px}
+  .pick b{font-family:Archivo;font-stretch:112%;display:block}
+  .pick small{color:var(--muted)}
+  .f{display:flex;flex-direction:column;gap:6px}
+  .f span{font-size:13px;font-weight:600;color:var(--muted)}
+  .f input,.f select{height:50px;border-radius:12px;border:0;background:var(--asphalt);box-shadow:inset 0 0 0 1px var(--line);color:var(--sand);padding:0 14px;font:500 15px Manrope;color-scheme:dark}
+  .f input:focus,.f select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--flag)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--asphalt);border-radius:12px;padding:4px}
+  .toggle button{height:42px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);transition:background-color .2s,color .2s}
+  .toggle button[aria-pressed="true"]{background:var(--sand);color:var(--asphalt)}
+  .sum{background:rgba(243,146,0,.08);border-radius:var(--r-md);padding:16px 18px;font-size:14px;color:#d9d2c6}
+  .sum b{color:var(--sand)}
+  .drawer footer{border:0;padding:18px 26px 26px}
+  .drawer footer .btn{width:100%;justify-content:center;height:56px}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transition:transform .2s var(--ease)}
+  .wa-float:active{transform:scale(.96)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  @media (max-width:900px){
+    .nav ul{display:none}
+    .finder{grid-template-columns:1fr 1fr;border-radius:22px}
+    .finder label{border-right:0;border-bottom:1px solid var(--line)}
+    .finder label:first-child{grid-column:1/-1}
+    .finder .btn{grid-column:1/-1;height:52px;justify-content:center;margin-top:6px}
+    .stage{height:auto}
+    .slide{position:relative;visibility:visible;grid-template-columns:1fr;padding:30px 24px 40px;border-bottom:1px solid var(--line)}
+    .slide figure{order:-1}
+    .slide .bignum{display:none}
+    .dots,.sweep{display:none}
+    .steps ol,.places .grid3,.docs{grid-template-columns:1fr}
+    .sky .in{padding:40px 28px}
+    .sky::after{background:linear-gradient(0deg,rgba(15,18,21,.96) 30%,rgba(15,18,21,.4))}
+    .sky{align-items:flex-end}
+    .hero-bg::after{background:linear-gradient(180deg,rgba(15,18,21,.5) 0%,rgba(15,18,21,.35) 30%,rgba(15,18,21,.85) 55%,var(--asphalt) 100%)}
+    .hero-bg img{object-position:62% 50%}
+    .price{flex-wrap:wrap}
+    .price b{font-size:28px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="demo">Free demo by T Tecks for Uptown Rent a Car. Cars and photos are from uptowndxb.com. <a href="https://wa.me/962795710051" target="_blank" rel="noopener">Talk to Eng. Osama</a></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="Uptown Rent a Car home"><img src="assets/logo.png" alt="Uptown Rent a Car" /></a>
+    <ul>
+      <li><a href="#showroom">Showroom</a></li>
+      <li><a href="#fleet">Fleet</a></li>
+      <li><a href="#skywards">Skywards Miles</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#places">Offices</a></li>
+    </ul>
+    <button class="btn btn-flag" data-book>Book now</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="Black Rolls-Royce Cullinan at sunset in Dubai" /></div>
+  <div class="wrap">
+    <h1 class="wide"><span class="ln"><span>Dubai,</span></span><span class="ln"><span>driven</span></span><span class="ln"><span><em>properly.</em></span></span></h1>
+    <p class="lede">Rolls-Royce, Lamborghini, Ferrari and Maybach, delivered to your hotel or your door anywhere in Dubai. Pick a car, choose your dates, and we confirm on WhatsApp in minutes.</p>
+
+    <form class="finder" id="finder">
+      <label><span>Car type</span>
+        <select id="fType">
+          <option value="all">Any car</option>
+          <option value="sport">Sport</option>
+          <option value="luxury">Luxury</option>
+          <option value="suv">SUV &amp; 4x4</option>
+          <option value="convertible">Convertible</option>
+        </select>
+      </label>
+      <label><span>Pick-up</span><input type="date" id="fFrom" /></label>
+      <label><span>Return</span><input type="date" id="fTo" /></label>
+      <button class="btn btn-flag" type="submit">Show cars</button>
+    </form>
+
+    <div class="proof">
+      <div><b class="num">4.9</b><small>Google rating</small></div>
+      <div><b class="num">173K</b><small>followers on Instagram</small></div>
+      <div><b class="num">60+</b><small>cars in the fleet</small></div>
+      <div><b>24/7</b><small>delivery and support</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="showroom" id="showroom">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="wide">The showroom.</h2>
+      <p class="eyebrowless">Five cars our guests ask for first. Scroll to walk through them, or tap Reserve to hold one for your dates.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="sweep" id="sweep"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fleet" id="fleet">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="wide">The full fleet.</h2>
+      <div class="chips" role="group" aria-label="Filter cars">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="sport" aria-pressed="false">Sport</button>
+        <button class="chip" data-f="luxury" aria-pressed="false">Luxury</button>
+        <button class="chip" data-f="suv" aria-pressed="false">SUV &amp; 4x4</button>
+        <button class="chip" data-f="convertible" aria-pressed="false">Convertible</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sky" id="skywards">
+    <img src="assets/f8-spider.jpg" alt="Red Ferrari F8 Spider in Dubai" loading="lazy" />
+    <div class="in">
+      <h2 class="wide">Every drive earns you miles.</h2>
+      <p>Uptown is an Emirates Skywards partner. Add your Skywards number when you book and the miles land in your account after the rental. A weekend in a Lamborghini can pay for part of your next flight.</p>
+      <button class="btn btn-flag" data-book>Book and earn miles</button>
+    </div>
+  </section>
+</div>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="wide">Keys in hand in three steps.</h2>
+    </div>
+    <ol>
+      <li><h3>Choose your car</h3><p>Pick from the showroom or the full fleet and send your dates. You get the final price on WhatsApp before you commit.</p></li>
+      <li><h3>Send your documents</h3><p>Send a photo of your licence and ID on WhatsApp so the car is ready when you are.</p></li>
+      <li><h3>We bring it to you</h3><p>Free delivery to your hotel, villa or the airport, any hour. Pay by card and drive away.</p></li>
+    </ol>
+    <div class="docs">
+      <div><h4>Living in the UAE</h4><p>Emirates ID and a UAE driving licence.</p></div>
+      <div><h4>Visiting Dubai</h4><p>Passport, visit visa, and an international driving permit or your home country licence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="places" id="places">
+  <div class="wrap">
+    <div class="section-head"><h2 class="wide">Three offices, one call.</h2></div>
+    <div class="grid3">
+      <div class="place"><h3>Business Bay</h3><p>Head office. Open 24 hours.</p></div>
+      <div class="place"><h3>Palm Jumeirah</h3><p>Hotel office for guests on the Palm.</p></div>
+      <div class="place"><h3>W Hotel</h3><p>Hotel office with cars ready on site.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Uptown Rent a Car" />
+    <div>Uptown Rent a Car LLC, Dubai. <a href="https://wa.me/971586877777" target="_blank" rel="noopener" class="num">+971 58 687 7777</a></div>
+    <div>Demo designed and built by T Tecks</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/971586877777" target="_blank" rel="noopener" aria-label="Chat with Uptown on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3z"/></svg>
+</a>
+
+<div class="scrim" data-close></div>
+<aside class="drawer" aria-label="Reserve a car" aria-hidden="true">
+  <header><h3>Reserve your car</h3><button class="x" data-close aria-label="Close">&times;</button></header>
+  <div class="body">
+    <div class="pick" id="bPick"></div>
+    <label class="f"><span>Car</span><select id="bCar"></select></label>
+    <div class="two">
+      <label class="f"><span>Pick-up</span><input type="date" id="bFrom" /></label>
+      <label class="f"><span>Return</span><input type="date" id="bTo" /></label>
+    </div>
+    <div class="f"><span>How do you want it?</span>
+      <div class="toggle" role="group">
+        <button type="button" data-mode="Self-drive" aria-pressed="true">Self-drive</button>
+        <button type="button" data-mode="With chauffeur" aria-pressed="false">With chauffeur</button>
+      </div>
+    </div>
+    <label class="f"><span>Deliver to</span><input id="bWhere" placeholder="Hotel, area or airport" /></label>
+    <label class="f"><span>Your name</span><input id="bName" placeholder="Full name" autocomplete="name" /></label>
+    <label class="f"><span>Emirates Skywards number (optional)</span><input id="bSky" placeholder="EK 000 000 000" inputmode="numeric" /></label>
+    <div class="sum" id="bSum"></div>
+  </div>
+  <footer>
+    <button class="btn btn-flag" id="bSend">Send booking on WhatsApp</button>
+    <p class="note">Opens WhatsApp with your details filled in. Nothing is charged now.</p>
+  </footer>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const WA = '971586877777';
+const CARS = [
+  {id:'cullinan',  name:'Rolls-Royce Cullinan',      brand:'Rolls-Royce', cat:['luxury','suv'], label:'Luxury SUV', img:'cullinan.jpg', price:2750},
+  {id:'huracan',   name:'Lamborghini Huracán EVO',   brand:'Lamborghini', cat:['sport'], label:'Sport', img:'huracan.jpg', price:3400},
+  {id:'urus',      name:'Lamborghini Urus',          brand:'Lamborghini', cat:['sport','suv'], label:'Super SUV', img:'urus.jpg'},
+  {id:'g63',       name:'Mercedes-AMG G 63',         brand:'Mercedes-AMG', cat:['suv'], label:'SUV & 4x4', img:'g63.jpg'},
+  {id:'gls600',    name:'Mercedes-Maybach GLS 600',  brand:'Mercedes-Maybach', cat:['luxury','suv'], label:'Luxury SUV', img:'gls600.jpg'},
+  {id:'ghost',     name:'Rolls-Royce Ghost',         brand:'Rolls-Royce', cat:['luxury'], label:'Luxury', img:'ghost.jpg'},
+  {id:'dawn',      name:'Rolls-Royce Dawn',          brand:'Rolls-Royce', cat:['luxury','convertible'], label:'Convertible', img:'dawn.jpg'},
+  {id:'aventador', name:'Lamborghini Aventador Roadster', brand:'Lamborghini', cat:['sport','convertible'], label:'Sport', img:'aventador.jpg'},
+  {id:'f8',        name:'Ferrari F8 Tributo',        brand:'Ferrari', cat:['sport'], label:'Sport', img:'f8.jpg'},
+  {id:'evo',       name:'Lamborghini Huracán EVO Green', brand:'Lamborghini', cat:['sport'], label:'Sport', img:'evo.jpg'},
+  {id:'cullinanw', name:'Rolls-Royce Cullinan White', brand:'Rolls-Royce', cat:['luxury','suv'], label:'Luxury SUV', img:'cullinan-w.jpg'},
+  {id:'bentayga',  name:'Bentley Bentayga',          brand:'Bentley', cat:['luxury','suv'], label:'Luxury SUV', img:'bentayga.jpg'},
+  {id:'vogue',     name:'Range Rover Vogue',         brand:'Land Rover', cat:['suv'], label:'SUV & 4x4', img:'vogue.jpg'},
+  {id:'p911',      name:'Porsche 911',               brand:'Porsche', cat:['sport'], label:'Sport', img:'p911.jpg'},
+  {id:'r8',        name:'Audi R8 Spyder',            brand:'Audi', cat:['sport','convertible'], label:'Convertible', img:'r8.jpg'},
+  {id:'v250',      name:'Mercedes V-Class Maybach',  brand:'Mercedes', cat:['luxury'], label:'Luxury van', img:'v250sq.jpg'},
+];
+const SHOW = [
+  {id:'cullinan', tag:'The arrival car', specs:[['563','hp'],['5.2s','0 to 100'],['5','seats']]},
+  {id:'huracan',  tag:'For Sheikh Zayed Road', specs:[['640','hp'],['2.9s','0 to 100'],['2','seats']]},
+  {id:'urus',     tag:'Supercar for the family', specs:[['641','hp'],['3.6s','0 to 100'],['5','seats']]},
+  {id:'g63',      tag:'The Dubai icon', specs:[['577','hp'],['4.5s','0 to 100'],['5','seats']]},
+  {id:'gls600',   tag:'Business class on wheels', specs:[['550','hp'],['4.9s','0 to 100'],['4','seats']]},
+];
+const byId = Object.fromEntries(CARS.map(c=>[c.id,c]));
+const aed = n => 'AED ' + n.toLocaleString('en-US');
+
+/* showroom slides */
+const stage = document.getElementById('stage'), dots = document.getElementById('dots');
+SHOW.forEach((s,i)=>{
+  const c = byId[s.id];
+  const el = document.createElement('article');
+  el.className = 'slide' + (i===0?' on':'');
+  el.innerHTML = `
+    <div class="meta">
+      <span class="tag">${s.tag}</span>
+      <h3 class="wide"><small>${c.brand}</small>${c.name.replace(c.brand+' ','')}</h3>
+      <div class="specs">${s.specs.map(([b,l])=>`<div><b class="num">${b}</b><small>${l}</small></div>`).join('')}</div>
+      <div class="price">${c.price?`<b class="num">${aed(c.price)}</b><span>per day</span>`:`<b>On request</b><span>today's rate on WhatsApp</span>`}</div>
+      <button class="btn btn-flag" data-book="${c.id}">Reserve this car</button>
+    </div>
+    <figure><img src="assets/${c.img}" alt="${c.name} in Dubai" ${i?'loading="lazy"':''}/></figure>
+    <span class="bignum num">0${i+1}</span>`;
+  stage.appendChild(el);
+  dots.appendChild(document.createElement('i'));
+});
+
+/* fleet grid */
+const grid = document.getElementById('grid');
+grid.innerHTML = CARS.map(c=>`
+  <article class="card" data-cat="${c.cat.join(' ')}">
+    <div class="ph"><img src="assets/${c.img}" alt="${c.name}" loading="lazy" /></div>
+    <div class="bd">
+      <span class="cat">${c.label}</span>
+      <h4>${c.name}</h4>
+      <div class="row">
+        <span class="p">${c.price?`<b class="num">${aed(c.price)}</b> / day`:'Rate on request'}</span>
+        <button class="go" data-book="${c.id}">Reserve</button>
+      </div>
+    </div>
+  </article>`).join('');
+
+function filter(f){
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.f===f));
+  grid.querySelectorAll('.card').forEach(card=>card.classList.toggle('hide', f!=='all' && !card.dataset.cat.split(' ').includes(f)));
+}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>filter(b.dataset.f)));
+
+/* finder */
+const today = new Date(), iso = d => d.toISOString().slice(0,10);
+const plus = n => { const d = new Date(today); d.setDate(d.getDate()+n); return iso(d); };
+['fFrom','bFrom'].forEach(id=>{ const e=document.getElementById(id); e.value=plus(1); e.min=iso(today); });
+['fTo','bTo'].forEach(id=>{ const e=document.getElementById(id); e.value=plus(3); e.min=iso(today); });
+document.getElementById('finder').addEventListener('submit',e=>{
+  e.preventDefault();
+  bFrom.value = fFrom.value; bTo.value = fTo.value;
+  filter(fType.value);
+  document.getElementById('fleet').scrollIntoView({behavior:'smooth'});
+});
+
+/* booking drawer */
+const bCar = document.getElementById('bCar');
+bCar.innerHTML = CARS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+let mode = 'Self-drive';
+function days(){ const d = (new Date(bTo.value) - new Date(bFrom.value))/864e5; return Math.max(1, Math.round(d)||1); }
+function render(){
+  const c = byId[bCar.value], n = days();
+  document.getElementById('bPick').innerHTML = `<img src="assets/${c.img}" alt=""><div><b>${c.name}</b><small>${c.label}</small></div>`;
+  document.getElementById('bSum').innerHTML = c.price
+    ? `<b class="num">${n} day${n>1?'s':''}</b> × ${aed(c.price)} = <b class="num">${aed(c.price*n)}</b> + 5% VAT. Free delivery.`
+    : `<b class="num">${n} day${n>1?'s':''}</b> with the ${c.name}. We send today's rate on WhatsApp. Free delivery.`;
+}
+function openBook(id){
+  if (id) bCar.value = id;
+  render();
+  document.body.classList.add('booking');
+  document.querySelector('.drawer').setAttribute('aria-hidden','false');
+  setTimeout(()=>bCar.focus(),300);
+}
+function closeBook(){ document.body.classList.remove('booking'); document.querySelector('.drawer').setAttribute('aria-hidden','true'); }
+document.addEventListener('click',e=>{
+  const b = e.target.closest('[data-book]'); if (b){ openBook(b.dataset.book); return; }
+  if (e.target.closest('[data-close]')) closeBook();
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeBook(); });
+[bCar,bFrom,bTo].forEach(el=>el.addEventListener('change',render));
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+  mode = b.dataset.mode;
+  document.querySelectorAll('.toggle button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+}));
+document.getElementById('bSend').addEventListener('click',()=>{
+  const c = byId[bCar.value];
+  const lines = [
+    'Hello Uptown, I would like to book:',
+    `Car: ${c.name}`,
+    `Dates: ${bFrom.value} to ${bTo.value} (${days()} days)`,
+    `Option: ${mode}`,
+    bWhere.value && `Deliver to: ${bWhere.value}`,
+    bName.value && `Name: ${bName.value}`,
+    bSky.value && `Skywards: ${bSky.value}`,
+  ].filter(Boolean).join('\n');
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines)}`,'_blank','noopener');
+});
+
+/* nav */
+const nav = document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid', scrollY > 40),{passive:true});
+
+/* motion */
+gsap.registerPlugin(ScrollTrigger);
+const mm = gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)', ()=>{
+  const tl = gsap.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.hero-bg img',{scale:1.18,duration:2.4,ease:'power2.out'},0)
+    .from('.hero h1 .ln span',{yPercent:110,duration:1.1,stagger:.12},.2)
+    .from('.hero .lede',{y:20,opacity:0,duration:.8},.7)
+    .from('.finder',{y:30,opacity:0,duration:.9},.85)
+    .from('.proof div',{y:16,opacity:0,duration:.6,stagger:.08},1.05);
+  gsap.to('.hero-bg img',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+});
+
+mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', ()=>{
+  const slides = gsap.utils.toArray('.slide'), bars = gsap.utils.toArray('.dots i');
+  gsap.set(slides,{autoAlpha:0}); gsap.set(slides[0],{autoAlpha:1});
+  const tl = gsap.timeline({scrollTrigger:{trigger:'#stage',start:'top 96px',end:'+='+(slides.length-1)*90+'%',pin:'#stage',scrub:.6,anticipatePin:1}});
+  bars.forEach(b=>b.style.setProperty('--p',0)); bars[0].style.setProperty('--p',1);
+  slides.forEach((s,i)=>{
+    if (!i) return;
+    const prev = slides[i-1];
+    tl.to('#sweep',{xPercent:240,duration:1,ease:'power2.inOut'},i)
+      .to(prev.querySelector('figure img'),{xPercent:-18,scale:.92,autoAlpha:0,duration:.6},i)
+      .to(prev.querySelector('.meta'),{y:-30,autoAlpha:0,duration:.5},i)
+      .set(prev,{autoAlpha:0},i+.6)
+      .set('#sweep',{xPercent:0},i+1)
+      .fromTo(s,{autoAlpha:0},{autoAlpha:1,duration:.01},i+.45)
+      .from(s.querySelector('figure img'),{xPercent:22,scale:1.06,autoAlpha:0,duration:.7,ease:'power3.out'},i+.45)
+      .from(s.querySelectorAll('.meta > *'),{y:28,autoAlpha:0,stagger:.06,duration:.5},i+.55)
+      .call(()=>bars.forEach((b,k)=>b.style.setProperty('--p', k<=i?1:0)),null,i+.5);
+  });
+  tl.to({}, {duration:.4});
+  return ()=>gsap.set(slides,{clearProps:'all'});
+});
+
+mm.add('(prefers-reduced-motion: no-preference)', ()=>{
+  ScrollTrigger.batch('.card',{start:'top 90%',once:true,onEnter:els=>gsap.from(els,{y:40,opacity:0,stagger:.06,duration:.7,ease:'power3.out'})});
+});
+</script>
+</body>
+</html>
