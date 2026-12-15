@@ -523,10 +523,12 @@ mm.add('(prefers-reduced-motion: no-preference)', ()=>{
 mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', ()=>{
   const slides = gsap.utils.toArray('.slide'), bars = gsap.utils.toArray('.dots i');
   gsap.set(slides,{autoAlpha:0}); gsap.set(slides[0],{autoAlpha:1});
-  const tl = gsap.timeline({scrollTrigger:{trigger:'#stage',start:'top 96px',end:'+='+(slides.length-1)*90+'%',pin:'#stage',scrub:.6,anticipatePin:1}});
+  const tl = gsap.timeline({scrollTrigger:{trigger:'#stage',start:'top 96px',end:'+='+(slides.length-1)*90+'%',pin:'#stage',scrub:.6,anticipatePin:1,snap:{snapTo:'labelsDirectional',duration:{min:.3,max:.9},delay:.08,ease:'power2.inOut'}}});
   bars.forEach(b=>b.style.setProperty('--p',0)); bars[0].style.setProperty('--p',1);
+  tl.addLabel('s0',0);
   slides.forEach((s,i)=>{
     if (!i) return;
+    tl.addLabel('s'+i,i+1.15);
     const prev = slides[i-1];
     tl.to('#sweep',{xPercent:240,duration:1,ease:'power2.inOut'},i)
       .to(prev.querySelector('figure img'),{xPercent:-18,scale:.92,autoAlpha:0,duration:.6},i)
@@ -539,6 +541,7 @@ mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', ()=>{
       .call(()=>bars.forEach((b,k)=>b.style.setProperty('--p', k<=i?1:0)),null,i+.5);
   });
   tl.to({}, {duration:.4});
+  window.__showroom = tl;
   return ()=>gsap.set(slides,{clearProps:'all'});
 });
 
